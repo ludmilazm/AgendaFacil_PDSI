@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.agendafacil.BuscaController"
+            prefWidth="1200" prefHeight="700">
+
+    <HBox spacing="20" style="-fx-background-color: #61a1f1;" prefHeight="70" alignment="CENTER_LEFT" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <padding>
+            <Insets left="10" right="10" />
+        </padding>
+
+        <!-- Label com ícone (menu) -->
+        <Label>
+            <graphic>
+                <ImageView fitHeight="100.0" fitWidth="250.0" preserveRatio="true">
+                    <image>
+                        <Image url="@imagens/botaomenu.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Label>
+
+        <ImageView fitHeight="100.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@imagens/logo.png" />
+            </image>
+        </ImageView>
+        <TextField fx:id="campoPesquisa" promptText="Pesquisar..." prefWidth="250" onAction="#buscarTarefa" />
+        <ImageView fx:id="lupaImagem" fitHeight="50" fitWidth="50" pickOnBounds="true" preserveRatio="true"
+                   onMouseClicked="#buscarTarefa">
+            <image>
+                <Image url="@imagens/botaoPesquisa.png" />
+            </image>
+        </ImageView>
+        <Button text="← Voltar" onAction="#voltarParaInicio"
+                style="-fx-background-color: #f0f0f0; -fx-font-size: 14px; -fx-text-fill: #333; -fx-background-radius: 10;"
+                prefHeight="35" prefWidth="100" />
+
+    </HBox>
+
+    <AnchorPane layoutY="70" prefHeight="600" prefWidth="1000" AnchorPane.topAnchor="70" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+        <HBox spacing="10" layoutY="70" layoutX="120">
+            <Label text="SEG" style="-fx-font-weight: bold;" />
+            <Label text="TER" style="-fx-font-weight: bold;" />
+            <Label text="QUA" style="-fx-font-weight: bold;" />
+            <Label text="QUI" style="-fx-font-weight: bold;" />
+            <Label text="SEX" style="-fx-font-weight: bold;" />
+            <Label text="SAB" style="-fx-font-weight: bold;" />
+            <Label text="DOM" style="-fx-font-weight: bold;" />
+        </HBox>
+
+        <VBox layoutX="50" layoutY="70" spacing="30">
+            <Label text="7 AM" />
+            <Label text="8 AM" />
+            <Label text="9 AM" />
+            <Label text="10 AM" />
+            <Label text="11 AM" />
+            <Label text="12 PM" />
+        </VBox>
+
+        <ListView fx:id="listaTarefasView" layoutX="120" layoutY="100" prefWidth="700" prefHeight="550" />
+
+        <AnchorPane fx:id="painelLateral"
+                    layoutX="900" layoutY="20" prefWidth="280"
+                    style="-fx-background-color: #61a1f1; -fx-border-color: #cccccc;"
+                    visible="false">
+
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10" />
+                </padding>
+                <Label fx:id="tituloTarefa" text="Título da Tarefa"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+                <Label fx:id="horarioTarefa" text="Horário: 08:00 - 09:00" />
+
+                <TextArea fx:id="descricaoTarefa"
+                          wrapText="true" editable="false"
+                          prefRowCount="4"
+                          style="-fx-text-fill: black;" />
+            </VBox>
+        </AnchorPane>
+    </AnchorPane>
+</AnchorPane>
